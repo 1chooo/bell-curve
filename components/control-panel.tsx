@@ -77,12 +77,9 @@ export function ControlPanel({
 }: ControlPanelProps) {
   return (
     <Card>
-      <CardHeader>
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <CardTitle className="text-lg">Controls</CardTitle>
-            <CardDescription>Drop balls and tune the board</CardDescription>
-          </div>
+      <CardHeader className="pb-4">
+        <div className="flex items-center justify-between">
+          <CardTitle className="text-base font-medium">Controls</CardTitle>
           <div className="flex items-center gap-2">
             <Tooltip>
               <TooltipTrigger asChild>
@@ -99,9 +96,9 @@ export function ControlPanel({
                 <ShortcutsList />
               </TooltipContent>
             </Tooltip>
-            <div className="inline-flex items-center rounded-full border border-border bg-secondary px-2.5 py-1 font-mono text-xs">
-              <span className="mr-1.5 inline-block size-1.5 animate-pulse rounded-full bg-foreground" />
-              {activeBalls} in play
+            <div className="inline-flex items-center gap-1.5 rounded-md border border-border bg-secondary px-2 py-1 font-mono text-xs">
+              <span className="size-1.5 animate-pulse rounded-full bg-foreground" />
+              {activeBalls}
             </div>
           </div>
         </div>

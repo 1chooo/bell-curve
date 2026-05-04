@@ -25,16 +25,14 @@ function StatTile({
   expected?: string
 }) {
   return (
-    <div className="rounded-lg border border-border bg-secondary/50 p-3">
-      <div className="text-xs font-medium text-muted-foreground">
-        {label}
-      </div>
-      <div className="mt-1.5 font-mono text-xl font-semibold tabular-nums text-foreground">
+    <div className="rounded-md border border-border bg-secondary/30 p-3">
+      <div className="text-xs text-muted-foreground">{label}</div>
+      <div className="mt-1 font-mono text-lg font-semibold tabular-nums text-foreground">
         {value}
       </div>
       {expected !== undefined && (
-        <div className="mt-1 font-mono text-[11px] text-muted-foreground">
-          Expected: {expected}
+        <div className="mt-0.5 font-mono text-[10px] text-muted-foreground">
+          exp. {expected}
         </div>
       )}
     </div>
@@ -76,9 +74,8 @@ export function StatsPanel({ bins, rows, bias }: StatsPanelProps) {
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="text-lg">Statistics</CardTitle>
-        <CardDescription>Live empirical vs. theoretical</CardDescription>
+      <CardHeader className="pb-4">
+        <CardTitle className="text-base font-medium">Statistics</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-2 gap-2">

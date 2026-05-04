@@ -82,18 +82,12 @@ export function DistributionChart({
 
   return (
     <Card className="overflow-hidden">
-      <CardHeader>
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <CardTitle className="text-lg">Distribution</CardTitle>
-            <CardDescription>
-              Live histogram vs. theoretical binomial PMF
-            </CardDescription>
-          </div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-2.5 py-1 font-mono text-xs text-muted-foreground">
-            <span>n = {rows}</span>
-            <span className="text-border">·</span>
-            <span>p = {bias.toFixed(2)}</span>
+      <CardHeader className="pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <CardTitle className="text-base font-medium">Distribution</CardTitle>
+          <div className="inline-flex items-center gap-2 rounded-md border border-border bg-secondary px-2 py-1 font-mono text-xs text-muted-foreground">
+            <span>n={rows}</span>
+            <span>p={bias.toFixed(2)}</span>
           </div>
         </div>
       </CardHeader>
