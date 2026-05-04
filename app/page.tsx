@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Card } from "@/components/ui/card"
-import { ChartNoAxesCombined, Dices, Github, Rows3, SlidersHorizontal, Sparkles, Zap } from "lucide-react"
+import { ChartNoAxesCombined, Dices, Github, Rows3, SlidersHorizontal, Zap } from "lucide-react"
 import {
   GaltonBoard,
   type GaltonBoardHandle,
@@ -160,12 +160,6 @@ export default function HomePage() {
             left or right. Watch the binomial distribution emerge into the
             famous bell curve, powered by Next.js.
           </p>
-
-          {/* Command-line style badge */}
-          <div className="mt-8 inline-flex items-center gap-3 rounded-lg border border-border bg-secondary/50 px-4 py-2.5 font-mono text-sm">
-            <span className="text-muted-foreground">$</span>
-            <span className="text-foreground">npx create-next-app bean-machine</span>
-          </div>
 
           {/* Stats row */}
           <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm md:gap-10">
