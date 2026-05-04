@@ -176,37 +176,8 @@ export default function HomePage() {
           </div>
         </header>
 
-        {/* Feature cards */}
+        {/* Main simulation area - displayed first */}
         <section className="mb-12">
-          <h2 className="mb-6 text-center text-sm font-medium uppercase tracking-wider text-muted-foreground">
-            The Interactive Probability Toolkit
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <FeatureCard
-              icon={<Rows3 className="size-5" />}
-              title="Adjustable rows"
-              description="Configure 4-16 peg rows to shape the distribution."
-            />
-            <FeatureCard
-              icon={<SlidersHorizontal className="size-5" />}
-              title="Bias control"
-              description="Skew left or right with customizable probability."
-            />
-            <FeatureCard
-              icon={<Zap className="size-5" />}
-              title="Real-time stats"
-              description="Watch mean, variance, and skewness update live."
-            />
-            <FeatureCard
-              icon={<ChartNoAxesCombined className="size-5" />}
-              title="Distribution chart"
-              description="Visualize the histogram vs. expected curve."
-            />
-          </div>
-        </section>
-
-        {/* Main simulation area */}
-        <section className="mb-8">
           <h2 className="mb-6 text-center text-sm font-medium uppercase tracking-wider text-muted-foreground">
             Live Simulation
           </h2>
@@ -268,13 +239,42 @@ export default function HomePage() {
         </section>
 
         {/* Chart full-width */}
-        <section>
+        <section className="mb-12">
           <DistributionChart
             bins={bins}
             rows={rows}
             bias={bias}
             total={total}
           />
+        </section>
+
+        {/* Feature cards - after simulation */}
+        <section className="mb-12">
+          <h2 className="mb-6 text-center text-sm font-medium uppercase tracking-wider text-muted-foreground">
+            The Interactive Probability Toolkit
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <FeatureCard
+              icon={<Rows3 className="size-5" />}
+              title="Adjustable rows"
+              description="Configure 4-16 peg rows to shape the distribution."
+            />
+            <FeatureCard
+              icon={<SlidersHorizontal className="size-5" />}
+              title="Bias control"
+              description="Skew left or right with customizable probability."
+            />
+            <FeatureCard
+              icon={<Zap className="size-5" />}
+              title="Real-time stats"
+              description="Watch mean, variance, and skewness update live."
+            />
+            <FeatureCard
+              icon={<ChartNoAxesCombined className="size-5" />}
+              title="Distribution chart"
+              description="Visualize the histogram vs. expected curve."
+            />
+          </div>
         </section>
 
         <footer className="mt-16 border-t border-border pt-8">
