@@ -163,8 +163,8 @@ export default function HomePage() {
 
         {/* Main grid: board + sidebar */}
         <div className="grid gap-4 lg:grid-cols-5 lg:gap-6">
-          <Card className="relative col-span-1 overflow-hidden border-border/60 bg-card/60 lg:col-span-3">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_color-mix(in_oklch,_var(--primary)_8%,_transparent),_transparent_60%)]" />
+          <Card className="relative col-span-1 overflow-hidden border-border bg-card lg:col-span-3">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_color-mix(in_oklch,_var(--primary)_4%,_transparent),_transparent_55%)]" />
             <div
               className="relative aspect-[4/5] w-full cursor-pointer sm:aspect-[5/6] md:aspect-[4/5]"
               role="button"

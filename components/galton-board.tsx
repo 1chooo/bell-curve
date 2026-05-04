@@ -352,10 +352,10 @@ export const GaltonBoard = forwardRef<GaltonBoardHandle, GaltonBoardProps>(
         const g = geometry()
         ctx.clearRect(0, 0, g.width, g.height)
 
-        // Background grid hint
+        // Background grid hint — very subtle light wash
         const bgGrad = ctx.createLinearGradient(0, 0, 0, g.height)
-        bgGrad.addColorStop(0, "rgba(0,0,0,0.025)")
-        bgGrad.addColorStop(1, "rgba(0,0,0,0)")
+        bgGrad.addColorStop(0, "rgba(255,255,255,0.6)")
+        bgGrad.addColorStop(1, "rgba(255,255,255,0)")
         ctx.fillStyle = bgGrad
         ctx.fillRect(0, 0, g.width, g.height)
 
@@ -417,8 +417,8 @@ export const GaltonBoard = forwardRef<GaltonBoardHandle, GaltonBoardProps>(
             ball.y,
             r,
           )
-          grad.addColorStop(0, `oklch(0.78 0.16 ${ball.hue})`)
-          grad.addColorStop(1, `oklch(0.5 0.2 ${ball.hue})`)
+          grad.addColorStop(0, `oklch(0.88 0.12 ${ball.hue})`)
+          grad.addColorStop(1, `oklch(0.66 0.17 ${ball.hue})`)
           ctx.fillStyle = grad
           ctx.beginPath()
           ctx.arc(ball.x, ball.y, r, 0, Math.PI * 2)
