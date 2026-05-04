@@ -83,25 +83,26 @@ export function ControlPanel({
             <CardTitle className="text-lg">Controls</CardTitle>
             <CardDescription>Drop balls and tune the board</CardDescription>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
                   variant="ghost"
                   size="icon"
                   aria-label="Keyboard shortcuts"
-                  className="size-7"
+                  className="size-8"
                 >
-                  <Keyboard className="size-3.5" />
+                  <Keyboard className="size-4" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="left" className="max-w-xs">
                 <ShortcutsList />
               </TooltipContent>
             </Tooltip>
-            <Badge variant="secondary" className="font-mono">
+            <div className="inline-flex items-center rounded-full border border-border bg-secondary px-2.5 py-1 font-mono text-xs">
+              <span className="mr-1.5 inline-block size-1.5 animate-pulse rounded-full bg-foreground" />
               {activeBalls} in play
-            </Badge>
+            </div>
           </div>
         </div>
       </CardHeader>

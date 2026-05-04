@@ -25,16 +25,16 @@ function StatTile({
   expected?: string
 }) {
   return (
-    <div className="rounded-md border border-border bg-muted/30 p-3">
-      <div className="text-xs uppercase tracking-wider text-muted-foreground">
+    <div className="rounded-lg border border-border bg-secondary/50 p-3">
+      <div className="text-xs font-medium text-muted-foreground">
         {label}
       </div>
-      <div className="mt-1 font-mono text-xl tabular-nums text-foreground">
+      <div className="mt-1.5 font-mono text-xl font-semibold tabular-nums text-foreground">
         {value}
       </div>
       {expected !== undefined && (
-        <div className="mt-0.5 font-mono text-[11px] text-muted-foreground">
-          expected {expected}
+        <div className="mt-1 font-mono text-[11px] text-muted-foreground">
+          Expected: {expected}
         </div>
       )}
     </div>

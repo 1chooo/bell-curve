@@ -90,8 +90,10 @@ export function DistributionChart({
               Live histogram vs. theoretical binomial PMF
             </CardDescription>
           </div>
-          <div className="font-mono text-xs text-muted-foreground">
-            n = {rows} &nbsp; p = {bias.toFixed(2)}
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-2.5 py-1 font-mono text-xs text-muted-foreground">
+            <span>n = {rows}</span>
+            <span className="text-border">·</span>
+            <span>p = {bias.toFixed(2)}</span>
           </div>
         </div>
       </CardHeader>

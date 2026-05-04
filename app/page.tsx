@@ -1,9 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { Sparkles } from "lucide-react"
 import { Card } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import {
   GaltonBoard,
   type GaltonBoardHandle,
@@ -132,39 +130,36 @@ export default function HomePage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-4 py-6 md:px-6 md:py-10">
-        {/* Header */}
-        <header className="mb-6 flex flex-col gap-3 md:mb-8 md:flex-row md:items-end md:justify-between">
-          <div>
-            <div className="mb-2 flex items-center gap-2">
-              <Badge
-                variant="outline"
-                className="gap-1.5 border-primary/40 bg-primary/10 text-primary"
-              >
-                <Sparkles className="size-3" />
-                Probability playground
-              </Badge>
+        {/* Hero Section - Vercel-inspired */}
+        <header className="mb-8 md:mb-12">
+          <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+            <div className="max-w-xl">
+              <div className="mb-3 inline-flex items-center rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-foreground">
+                <span className="mr-2 inline-block size-1.5 rounded-full bg-foreground" />
+                Interactive probability simulation
+              </div>
+              <h1 className="text-balance font-sans text-4xl font-bold tracking-tight text-foreground md:text-5xl lg:text-6xl">
+                Bean Machine
+              </h1>
+              <p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
+                Drop balls through a triangular peg field. Each peg flips a
+                coin — left or right. Watch the binomial distribution emerge
+                into a bell curve.
+              </p>
             </div>
-            <h1 className="text-balance font-sans text-3xl font-semibold tracking-tight md:text-4xl">
-              Bean Machine
-            </h1>
-            <p className="mt-1.5 max-w-2xl text-pretty text-sm text-muted-foreground md:text-base">
-              Drop balls through a triangular peg field. Each peg flips a
-              coin — left or right. Watch the binomial distribution emerge
-              into a bell curve.
-            </p>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
-            <Stat label="DROPPED" value={total.toLocaleString()} />
-            <Stat label="ROWS" value={String(rows)} />
-            <Stat label="BIAS" value={bias.toFixed(2)} />
+            <div className="flex flex-wrap items-start gap-3 md:flex-col md:items-end">
+              <StatPill label="Dropped" value={total.toLocaleString()} />
+              <StatPill label="Rows" value={String(rows)} />
+              <StatPill label="Bias" value={bias.toFixed(2)} />
+            </div>
           </div>
         </header>
 
         {/* Main grid: board + sidebar */}
         <div className="grid gap-4 lg:grid-cols-5 lg:gap-6">
           <Card className="relative col-span-1 overflow-hidden border-border bg-card lg:col-span-3">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_color-mix(in_oklch,_var(--primary)_4%,_transparent),_transparent_55%)]" />
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_oklch(0.965_0_0),_transparent_60%)]" />
             <div
               className="relative aspect-[4/5] w-full cursor-pointer sm:aspect-[5/6] md:aspect-[4/5]"
               role="button"
@@ -229,21 +224,26 @@ export default function HomePage() {
           />
         </div>
 
-        <footer className="mt-8 text-center font-mono text-[11px] text-muted-foreground/70">
-          Built with Next.js · shadcn/ui · Recharts
+        <footer className="mt-12 flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
+          <span>Built with</span>
+          <span className="font-medium text-foreground">Next.js</span>
+          <span className="text-border">·</span>
+          <span className="font-medium text-foreground">shadcn/ui</span>
+          <span className="text-border">·</span>
+          <span className="font-medium text-foreground">Recharts</span>
         </footer>
       </div>
     </main>
   )
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function StatPill({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5">
-      <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-        {label}
+    <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1.5">
+      <span className="text-xs text-muted-foreground">{label}</span>
+      <span className="font-mono text-sm font-medium tabular-nums text-foreground">
+        {value}
       </span>
-      <span className="tabular-nums text-foreground">{value}</span>
     </div>
   )
 }
